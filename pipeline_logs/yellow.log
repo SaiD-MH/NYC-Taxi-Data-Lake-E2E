@@ -500,3 +500,160 @@ py4j.protocol.Py4JNetworkError: Answer from Java side is empty
 +------------------------------------------------------+------------+
 
 2026-11-13 18:18:23 | py4j.clientserver | INFO | close | Closing down clientserver connection
+2026-12-02 06:41:51 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 06:41:51 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:44:55 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 06:44:55 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:44:57 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:44:57 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:00 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:00 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:02 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:02 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:45:04 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:45:04 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:08 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:08 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 06:45:11 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 06:45:11 | INGESTION | INFO | Ingestion Job Finished with execution time  0.27
+2026-12-02 06:45:11 | INGESTION | INFO | Ingestion From STG to HDFS Bronze Successed
+2026-12-02 06:45:28 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 06:45:28 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:45:30 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:45:30 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:34 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:34 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:38 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:38 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:45:41 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:45:41 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:48 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:45:48 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 06:45:57 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 06:45:57 | INGESTION | INFO | Ingestion Job Finished with execution time  0.49
+2026-12-02 06:45:57 | INGESTION | INFO | Ingestion From STG to HDFS Bronze Successed
+2026-12-02 06:47:09 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 06:47:09 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:55:37 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 06:55:37 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:55:41 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:55:41 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:55:45 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:55:45 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:55:48 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:55:48 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:55:51 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 06:55:51 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:55:57 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 06:55:57 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 06:56:03 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 06:56:03 | INGESTION | INFO | Ingestion Job Finished with execution time  0.43
+2026-12-02 06:56:03 | INGESTION | INFO | Ingestion From STG to HDFS Bronze Successed
+2026-12-02 07:06:45 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 07:06:45 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:06:58 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:06:58 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:07:03 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:07:03 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:07:07 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:07:07 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:07:10 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:07:10 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:07:14 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:07:14 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 07:07:17 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 07:07:17 | INGESTION | INFO | Ingestion Job Finished with execution time  0.54
+2026-12-02 07:07:17 | INGESTION | INFO | Ingestion From STG to HDFS Bronze Successed
+2026-12-02 07:13:39 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 07:13:39 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:13:46 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:13:46 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:13:56 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:13:56 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:14:01 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:14:01 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:14:06 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:14:06 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:14:12 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:14:12 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 07:14:16 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 07:14:16 | INGESTION | INFO | Ingestion Job Finished with execution time  0.61
+2026-12-02 07:14:16 | INGESTION | INFO | Ingestion From STG to HDFS Bronze Successed
+2026-12-02 07:21:16 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 07:21:16 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:21:20 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:21:20 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:21:23 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:21:23 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:21:26 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:21:26 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:21:30 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:21:30 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:21:35 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:21:35 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 07:21:39 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 07:21:39 | INGESTION | INFO | Ingestion Job Finished with execution time  0.38
+2026-12-02 07:21:39 | INGESTION | INFO | Ingestion From STG to HDFS Bronze Successed
+2026-12-02 07:33:06 | INGESTION | INFO | Yellow Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-02 07:33:06 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:33:37 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:33:37 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:33:49 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:33:49 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:33:56 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:33:56 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:34:02 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02']
+2026-12-02 07:34:02 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:34:08 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/yellow']
+2026-12-02 07:34:08 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 07:34:11 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/yellow/yellow_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet']
+2026-12-02 07:34:11 | INGESTION | INFO | Ingestion Job Finished with execution time  1.08
+2026-12-02 07:34:11 | INGESTION | INFO | Ingestion From STG to HDFS Bronze Successed
+2026-12-02 07:38:30 | TRANSFORMATION | INFO | run_transformation | Start Transformation Process loading_date =2019-02
+2026-12-02 07:38:30 | TRANSFORMATION | INFO | read_yellow_parque_file | read yellow parquet file path: hdfs://localhost:9000/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet
+2026-12-02 07:38:34 | TRANSFORMATION | INFO | read_yellow_parque_file | SUCESS To Read - yellow_tripdata_2019-02.parquet
+2026-12-02 07:38:34 | py4j.clientserver | INFO | close | Closing down clientserver connection
+2026-12-02 07:40:41 | TRANSFORMATION | INFO | run_transformation | Start Transformation Process loading_date =2019-02
+2026-12-02 07:40:41 | TRANSFORMATION | INFO | read_yellow_parque_file | read yellow parquet file path: hdfs://localhost:9000/user/linux/NYC-Taxi/bronze/yellow/date=2019-02/yellow_tripdata_2019-02.parquet
+2026-12-02 07:40:44 | TRANSFORMATION | INFO | read_yellow_parque_file | SUCESS To Read - yellow_tripdata_2019-02.parquet
+2026-12-02 07:40:45 | TRANSFORMATION | INFO | columns_renaming | Start Columns Normlization Process
+2026-12-02 07:40:46 | TRANSFORMATION | INFO | columns_renaming | Finished Successfully
+2026-12-02 07:40:46 | TRANSFORMATION | INFO | drop_passanger_count_lze_zero | Drop Passangeer Count <= 0 Started
+2026-12-02 07:40:46 | TRANSFORMATION | INFO | drop_passanger_count_lze_zero | Finished Successfully
+2026-12-02 07:40:46 | TRANSFORMATION | INFO | drop_invalid_vendor_id | Drop invalid vendor id
+2026-12-02 07:40:46 | TRANSFORMATION | INFO | drop_invalid_vendor_id | Finished Successfully
+2026-12-02 07:40:46 | TRANSFORMATION | INFO | drop_invalid_time_ranges_pick_and_drop | Drop invalid time ranges pick must be less than drop
+2026-12-02 07:40:46 | TRANSFORMATION | INFO | drop_invalid_time_ranges_pick_and_drop | Finished Successfully
+2026-12-02 07:40:46 | TRANSFORMATION | INFO | drop_invalid_trip_distance_records | Drop invalid trip distances
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_invalid_trip_distance_records | Finished Successfully
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_invalid_pickup_locations_records | Drop invalid pickup location records
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_invalid_pickup_locations_records | Finished Successfully
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_invalid_dropoff_locations_records | Drop invalid dropoff location records
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_invalid_dropoff_locations_records | Finished Successfully
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_invalid_payment_type_records | Drop invalid payment type records
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_invalid_payment_type_records | Finished Successfully
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_non_postive_total_amounts_records | Drop non positive total amount records
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | drop_non_postive_total_amounts_records | Finished Successfully
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | pickup_date_valid_range | Drop pickup dates not in same month of loading date Started
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | pickup_date_valid_range | Finished Successfully
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | dropoff_date_valid_range | Drop dropOff dates not in same month of loading date Started
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | dropoff_date_valid_range | Finished Successfully
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | add_id_column_to_yellow | Start Add Id column Process
+2026-12-02 07:40:47 | TRANSFORMATION | INFO | add_id_column_to_yellow | Finished Successfully
+2026-12-02 07:40:48 | TRANSFORMATION | INFO | hdfs | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/silver/yellow/yellow_cleansed_data/date=2019-02']
+2026-12-02 07:40:53 | TRANSFORMATION | INFO | hdfs | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/silver/yellow/yellow_cleansed_data/date=2019-02']
+2026-12-02 07:40:53 | TRANSFORMATION | INFO | hdfs | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/silver/yellow/quarantine_data/date=2019-02']
+2026-12-02 07:40:55 | TRANSFORMATION | INFO | hdfs | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/silver/yellow/quarantine_data/date=2019-02']
+2026-12-02 07:43:30 | TRANSFORMATION | INFO | run_transformation | Transformation Process for this loading_date = 2019-02 finished Sucessfully : +------------------------------------------------------+------------+
+|err_reason                                            |error_counts|
++------------------------------------------------------+------------+
+|Null values or values less then equal zero not allowed|148813      |
+|vendor_id value is not in allowed list [1,2,6,7]      |51650       |
+|total amount must be > 0                              |8123        |
+|Trip distance must be greater than zero               |41892       |
+|Null values or pickup >= dropoff not allowed          |5911        |
+|pickup date in YYMM must be same  as loading date     |617         |
+|drop_off date in YYMM must be same  as loading date   |3170        |
++------------------------------------------------------+------------+
+
+2026-12-02 07:43:30 | py4j.clientserver | INFO | close | Closing down clientserver connection

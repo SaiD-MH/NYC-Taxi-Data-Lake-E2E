@@ -61,7 +61,7 @@ def run_fill_revenue_fct(loading_date , base_path):
     revenue_fct = fill_revenue_fact(cleansed_fhvhv_df)
 
     store_revenue_fact(
-        revenue_fct,
+        revenue_fct.limit(1000),
         base_path
     )
 

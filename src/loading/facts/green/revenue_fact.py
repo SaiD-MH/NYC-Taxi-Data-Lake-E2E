@@ -39,7 +39,7 @@ def fill_revenue_fact(green_df):
 
 
     
-    return revenue_fct
+    return revenue_fct.limit(1000)
 
 def store_revenue_fact(revenue_df , base_path):
 

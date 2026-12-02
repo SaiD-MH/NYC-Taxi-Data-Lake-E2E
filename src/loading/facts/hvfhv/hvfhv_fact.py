@@ -70,7 +70,7 @@ def run_fill_fhvhv_fct(loading_date , base_path):
     fhvhv_fct = fill_fhvhv_fact(cleansed_fhvhv_df)
 
     store_fhvhv_fact(
-        fhvhv_fct,
+        fhvhv_fct.limit(1000),
         base_path
     )
 

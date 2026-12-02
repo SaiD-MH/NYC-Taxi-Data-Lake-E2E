@@ -30,7 +30,7 @@ def read_cleansed_fhv(path_to_fhv , loading_date):
 
 def load_dims_table():
 
-    dim_tables = [ 'zone_dim' , 'service_type_dim' , 'date_dime', 'time_dim']
+    dim_tables = [ 'zone_dim' , 'service_type_dim' , 'date_dim', 'time_dim']
 
     loaded_dims = []
     for dim in dim_tables:
@@ -110,7 +110,7 @@ def fill_zone_fact():
 
 
 
-    store_zone_fact(zone_fact , run_config.fact_path)
+    store_zone_fact(zone_fact.limit(1000) , run_config.fact_path)
 
 
 

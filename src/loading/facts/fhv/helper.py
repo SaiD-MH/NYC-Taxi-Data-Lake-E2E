@@ -11,6 +11,6 @@ spark = SparkSession.builder.appName("green-Loading-revenue-fact").getOrCreate()
 
 
 
-spark.read.parquet('NYC-Taxi/gold/facts/zone_fact').printSchema()
+print(spark.read.parquet('NYC-Taxi/gold/facts/trip_fact').count())
 
 

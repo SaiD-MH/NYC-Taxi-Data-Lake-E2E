@@ -38,7 +38,7 @@ def fill_trip_fact(fhvhv_df):
     ).withColumn('ratecode_key' , func.lit(100))\
      .withColumn('vendor_key' , func.lit(0))
         
-    return trip_fct
+    return trip_fct.limit(1000)
 
 def store_trip_fact(trip_df , base_path):
 

@@ -41,7 +41,7 @@ def fill_trip_fact(green_df):
     )
     
     
-    return trip_fct
+    return trip_fct.limit(1000)
 
 def store_trip_fact(trip_df , base_path):
 

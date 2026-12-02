@@ -63,7 +63,7 @@ def run_fill_trip_fact(loading_date , base_path):
     trip_fact = fill_trip_fact(cleansed_fhv_df)
 
     store_trip_fact(
-        trip_fact,
+        trip_fact.limit(1000),
         base_path
     )
 

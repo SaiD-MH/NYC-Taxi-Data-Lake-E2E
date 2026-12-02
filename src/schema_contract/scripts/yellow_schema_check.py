@@ -45,7 +45,7 @@ def contract_check(contract , loaded):
 def store_current_data_schema(schema , loading_date):
     
     target_path = Path(__file__).resolve().parents[2] / f"data_source_schema/yellow/date={loading_date}"
-    target_path.mkdir()
+    target_path.mkdir(exist_ok=True)
 
 
     with open(f'{target_path}/source_loaded_schema.json' , 'w') as f:

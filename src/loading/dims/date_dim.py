@@ -51,7 +51,7 @@ def run_fill_date_dim():
 
     dates_df.show(30 , truncate=False)
 
-    gold_path =f"hdfs://localhost:9000/user/linux/NYC-Taxi/gold/dims/date_dime/date={loading_arg.loading_date}"
+    gold_path =f"hdfs://localhost:9000/user/linux/NYC-Taxi/gold/dims/date_dim/date={loading_arg.loading_date}"
 
     dates_df.write \
     .format("parquet") \

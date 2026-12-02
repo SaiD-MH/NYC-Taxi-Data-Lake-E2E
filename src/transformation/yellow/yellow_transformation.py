@@ -289,7 +289,7 @@ def run_transformation():
 
 
     df1  = read_yellow_parque_file(pipeline_configs.loading_date)
-    df1.cache(StorageLevel.MEMORY_AND_DISK)
+    df1.persist(StorageLevel.MEMORY_AND_DISK)
     df2  = columns_renaming(df1)
     df4 , err2= drop_passanger_count_lze_zero(df2)
     df5 , err3= drop_invalid_vendor_id(df4)
