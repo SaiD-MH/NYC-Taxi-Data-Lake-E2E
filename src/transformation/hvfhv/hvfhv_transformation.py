@@ -11,6 +11,12 @@ import argparse
 
 import subprocess
 import sys
+import pyarrow.parquet as pq
+import pyarrow.fs as fs
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from audit.control_table import ControlTablePkg
+import subprocess
+
 log_path = Path(__file__).resolve().parents[3] / ('pipeline_logs')
 
 logging.basicConfig(
@@ -413,12 +419,18 @@ def add_trip_enrichment_columns(fhvhv_df):
                    .withColumn('Pay_per_minute', func.round(func.col('driver_pay') / (func.col('trip_time') / 60 ),2 ))
 
 
+def pipeline_control_audit(run_id , cleansed_count , error_count):
+
+    ctr_table = ControlTablePkg()
+    ctr_table.update_counts(run_id=run_id , cleansed=cleansed_count , error=error_count)
+
+
 def run_transformation():
     
     args = argparse.ArgumentParser(description="Pipeline Configs for the transformation")
     args.add_argument('--loading_date' , default='2019-02' , type=str , help='loading_date')
     args.add_argument('--silver_path' , default='/user/linux/NYC-Taxi/silver/fhvhv' , type=str , help='loading_date')
-
+    args.add_argument('--run_id' ,type=str ,  default='ABC_XYZ_4' , help='Run Id for that identify the run in control audit table')
     pipeline_configs = args.parse_args()
     transformation_logging.info(f'Start Transformation Process loading_date ={pipeline_configs.loading_date}')
     

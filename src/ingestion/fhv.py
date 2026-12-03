@@ -4,6 +4,11 @@ import argparse
 import logging
 from pathlib import Path
 import time
+import pyarrow.parquet as pq
+import pyarrow.fs as fs
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from audit.control_table import ControlTablePkg
 
 log_path = Path(__file__).resolve().parents[2] / ('pipeline_logs')
 
@@ -38,7 +43,7 @@ def hdfs(*args):
 
 
 
-def load_from_stg_to_bronze(source_path , base_path , loading_date):
+def load_from_stg_to_bronze(run_id , source_path , base_path , loading_date):
 
     #Log Job Start Time
     start_time = time.perf_counter()
@@ -68,6 +73,13 @@ def load_from_stg_to_bronze(source_path , base_path , loading_date):
     # Change pointer to be in bronze directory
     hdfs("-mv" , f"{stg_path}/fhv_tripdata_{loading_date}.parquet" , f"{fhv_bronze_path}/date={loading_date}/fhv_tripdata_{loading_date}.parquet")
 
+
+    meta = pq.read_metadata(f"{source_path}/fhv_tripdata_{loading_date}.parquet")
+
+    ctr_table = ControlTablePkg()
+    ctr_table.update_counts(run_id=run_id , source= meta.num_rows )
+
+
     end_time = time.perf_counter()
 
     execution_time = (end_time - start_time) / 60
@@ -83,10 +95,10 @@ def main():
     args.add_argument('--loading_date' ,type=str ,  default='2019-02' , help='Pipeline start date')
     args.add_argument('--source_path' ,type=Path ,  default=source_data_path , help='STG Path')
     args.add_argument('--base_path' ,type=str ,  default='/user/linux/NYC-Taxi' , help='HDFS Base Path')
-
+    args.add_argument('--run_id' ,type=str ,  default='ABC_XYZ_1' , help='Run Id for that identify the run in control audit table')
     pipeline_config = args.parse_args()
 
-    load_from_stg_to_bronze(pipeline_config.source_path , pipeline_config.base_path , pipeline_config.loading_date)
+    load_from_stg_to_bronze(pipeline_config.run_id , pipeline_config.source_path , pipeline_config.base_path , pipeline_config.loading_date)
 
 
 

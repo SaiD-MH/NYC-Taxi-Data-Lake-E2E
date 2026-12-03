@@ -3,14 +3,19 @@ from pyspark.sql import functions as func
 from functools import reduce
 from pyspark.sql import Window
 from pyspark.storagelevel import StorageLevel
-
+import pyarrow.parquet as pq
+import pyarrow.fs as fs
 from pathlib import Path
 import logging
 import time
 import argparse
-
 import subprocess
 import sys
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from audit.control_table import ControlTablePkg
+
 log_path = Path(__file__).resolve().parents[3] / ('pipeline_logs')
 
 logging.basicConfig(
@@ -276,12 +281,19 @@ def add_dropoff_month(yellow_df):
     return yellow_df.withColumn('dropoff_month' , func.to_date(func.date_format(func.col('dropoff_dttm') ,'yyyy-MM')))
 
 
+def pipeline_control_audit(run_id , cleansed_count , error_count):
+
+    ctr_table = ControlTablePkg()
+    ctr_table.update_counts(run_id=run_id , cleansed=cleansed_count , error=error_count)
+
+
+
 def run_transformation():
     
     args = argparse.ArgumentParser(description="Pipeline Configs for the transformation")
     args.add_argument('--loading_date' , default='2019-02' , type=str , help='loading_date')
     args.add_argument('--silver_path' , default='/user/linux/NYC-Taxi/silver/yellow' , type=str , help='loading_date')
-
+    args.add_argument('--run_id' ,type=str ,  default='ABC_XYZ_2' , help='Run Id for that identify the run in control audit table')
     pipeline_configs = args.parse_args()
     transformation_logging.info(f'Start Transformation Process loading_date ={pipeline_configs.loading_date}')
     
@@ -315,13 +327,17 @@ def run_transformation():
 
 
 
+
+
+
     create_loading_date_dir(pipeline_configs.silver_path , pipeline_configs.loading_date)
 
     store_df_as_parquet(df17 , 'yellow_cleansed_data' , pipeline_configs.silver_path , pipeline_configs.loading_date)
     store_df_as_parquet(yellow_errors , 'quarantine_data' , pipeline_configs.silver_path , pipeline_configs.loading_date)
 
 
-
+    # Pipeline Auditing
+    pipeline_control_audit(pipeline_configs.run_id , cleansed_count=df17.count() , error_count= yellow_errors.count())
 
     error_df = spark.read.parquet(f'hdfs://localhost:9000/user/linux/NYC-Taxi/silver/yellow/quarantine_data/date={pipeline_configs.loading_date}')
 

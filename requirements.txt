@@ -1,2 +1,4 @@
 deepdiff
 great_expectations
+"psycopg[binary]"
+pyarrow
