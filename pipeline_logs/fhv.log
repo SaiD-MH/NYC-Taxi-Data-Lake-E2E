@@ -370,3 +370,55 @@
 +-----------------------------------------------------------------------+------------+
 
 2026-12-03 18:57:30 | py4j.clientserver | INFO | close | Closing down clientserver connection
+2026-12-03 20:57:45 | INGESTION | INFO | fhv Move From Source to HDFS Bronze - 2019-02 - Started
+2026-12-03 20:57:45 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/fhv/date=2019-02']
+2026-12-03 20:57:47 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/bronze/fhv/date=2019-02']
+2026-12-03 20:57:47 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/fhv']
+2026-12-03 20:57:50 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-rm', '-r', '-f', '/user/linux/NYC-Taxi/stg_temp_write/fhv']
+2026-12-03 20:57:50 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/fhv']
+2026-12-03 20:57:52 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/stg_temp_write/fhv']
+2026-12-03 20:57:52 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/fhv/date=2019-02']
+2026-12-03 20:57:54 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/bronze/fhv/date=2019-02']
+2026-12-03 20:57:54 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/fhv_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/fhv']
+2026-12-03 20:57:56 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-put', '/home/linux/Desktop/data-engineering-projects/NYC-Taxi-Data-Lake-E2E/data/fhv_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/stg_temp_write/fhv']
+2026-12-03 20:57:56 | INGESTION | INFO | Executing ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/fhv/fhv_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/fhv/date=2019-02/fhv_tripdata_2019-02.parquet']
+2026-12-03 20:57:59 | INGESTION | INFO | SUCCESS |  ['hdfs', 'dfs', '-mv', '/user/linux/NYC-Taxi/stg_temp_write/fhv/fhv_tripdata_2019-02.parquet', '/user/linux/NYC-Taxi/bronze/fhv/date=2019-02/fhv_tripdata_2019-02.parquet']
+2026-12-03 20:57:59 | INGESTION | INFO | Ingestion Job Finished with execution time  0.23
+2026-12-03 20:57:59 | INGESTION | INFO | Ingestion From STG to HDFS Bronze Successed
+2026-12-03 20:58:23 | TRANSFORMATION | INFO | run_transformation | Start Transformation Process loading_date =2019-02
+2026-12-03 20:58:23 | TRANSFORMATION | INFO | read_fhv_parque_file | read fhv parquet file path: hdfs://localhost:9000/user/linux/NYC-Taxi/bronze/fhv/date=2019-02/fhv_tripdata_2019-02.parquet
+2026-12-03 20:58:27 | TRANSFORMATION | INFO | read_fhv_parque_file | SUCESS To Read - fhv_tripdata_2019-02.parquet
+2026-12-03 20:58:27 | TRANSFORMATION | INFO | columns_renaming | Start Columns Normlization Process
+2026-12-03 20:58:27 | TRANSFORMATION | INFO | columns_renaming | Finished Successfully
+2026-12-03 20:58:27 | TRANSFORMATION | INFO | drop_missig_receiver | Drop missing receiver_base_number Started
+2026-12-03 20:58:28 | TRANSFORMATION | INFO | drop_missig_receiver | Finished Successfully
+2026-12-03 20:58:28 | TRANSFORMATION | INFO | drop_invalid_pickup_date_values | Drop pickup dates not in same month of loading date Started
+2026-12-03 20:58:28 | TRANSFORMATION | INFO | drop_invalid_pickup_date_values | Finished Successfully
+2026-12-03 20:58:28 | TRANSFORMATION | INFO | drop_invalid_dropoff_date_values | Drop DropOff dates not in same month of loading date Started
+2026-12-03 20:58:28 | TRANSFORMATION | INFO | drop_invalid_dropoff_date_values | Finished Successfully
+2026-12-03 20:58:28 | TRANSFORMATION | INFO | drop_invalid_pickup_location_id | Drop invalid location IDs Started
+2026-12-03 20:58:28 | TRANSFORMATION | INFO | drop_invalid_pickup_location_id | Finished Successfully
+2026-12-03 20:58:28 | TRANSFORMATION | INFO | drop_invalid_dropoff_location_id | Drop invalid location IDs Started
+2026-12-03 20:58:29 | TRANSFORMATION | INFO | drop_invalid_dropoff_location_id | Finished Successfully
+2026-12-03 20:58:29 | TRANSFORMATION | INFO | drop_invalid_trip_executor | Drop invalid trip executor Started
+2026-12-03 20:58:29 | TRANSFORMATION | INFO | drop_invalid_trip_executor | Finished Successfully
+2026-12-03 20:58:29 | TRANSFORMATION | INFO | normalize_shared_trip_flag | Shared Flag Normalization Started
+2026-12-03 20:58:29 | TRANSFORMATION | INFO | normalize_shared_trip_flag | Finished Successfully
+2026-12-03 20:58:29 | TRANSFORMATION | INFO | add_service_type_column | Shared Flag Normalization Started
+2026-12-03 20:58:29 | TRANSFORMATION | INFO | add_service_type_column | Finished Successfully
+2026-12-03 20:58:29 | TRANSFORMATION | INFO | add_id_column_to_fhv | Start Add Id column Process
+2026-12-03 20:58:30 | TRANSFORMATION | INFO | add_id_column_to_fhv | Finished Successfully
+2026-12-03 20:58:30 | TRANSFORMATION | INFO | add_trip_type_column | Adding Trip Type column Started
+2026-12-03 20:58:30 | TRANSFORMATION | INFO | add_trip_type_column | Finished Successfully
+2026-12-03 20:58:30 | TRANSFORMATION | INFO | hdfs | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/silver/fhv/fhv_cleansed_data/date=2019-02']
+2026-12-03 20:58:35 | TRANSFORMATION | INFO | hdfs | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/silver/fhv/fhv_cleansed_data/date=2019-02']
+2026-12-03 20:58:35 | TRANSFORMATION | INFO | hdfs | Executing ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/silver/fhv/quarantine_data/date=2019-02']
+2026-12-03 20:58:38 | TRANSFORMATION | INFO | hdfs | SUCCESS |  ['hdfs', 'dfs', '-mkdir', '-p', '/user/linux/NYC-Taxi/silver/fhv/quarantine_data/date=2019-02']
+2026-12-03 20:59:21 | TRANSFORMATION | INFO | run_transformation | Transformation Process for this loading_date = 2019-02 finished Sucessfully : +-----------------------------------------------------------------------+------------+
+|err_reason                                                             |error_counts|
++-----------------------------------------------------------------------+------------+
+|trip_executor can not be null                                          |7095        |
+|dropoff date in YYMM must be same as loading date or it cant be missing|635         |
++-----------------------------------------------------------------------+------------+
+
+2026-12-03 20:59:21 | py4j.clientserver | INFO | close | Closing down clientserver connection

@@ -5,13 +5,15 @@ import psycopg
 class ControlTablePkg:
     def __init__(
         self,
-        conn_info: str = "postgresql://airflow:airflow@localhost:5432/airflow",
+        conn_info: str = "postgresql://airflow:airflow@postgres:5432/airflow",
         table: str = "pipeline_control.run_log",
     ):
         self.conn_info = conn_info
         self.table = table
 
     def get_connection(self):
+        print("DEBUG, Connection TESTING!!")
+        print("connection STR , " , self.conn_info)
         return psycopg.connect(self.conn_info)
 
     def _add_month(self, d: date) -> date:
