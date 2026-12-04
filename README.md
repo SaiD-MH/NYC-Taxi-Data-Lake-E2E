@@ -1,4 +1,4 @@
-# NYC Taxi Data Lake — End-to-End Data Engineering Project
+# NYC Taxi Data Lake | End-to-End Data Engineering Project
 
 An end-to-end, batch data platform for the NYC TLC trip records (Yellow, Green, FHV and High-Volume FHV). Raw monthly Parquet files go in one end and trusted, dimensional, dashboard-ready data comes out the other, with **schema contracts, data quality gates, quarantine, idempotent reruns, run auditing and failure alerting** built into every run.
 
