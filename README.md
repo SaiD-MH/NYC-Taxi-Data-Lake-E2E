@@ -104,6 +104,8 @@ Profiling was done before any design decision. Yellow and Green got the full inv
 | HVFHV | [HVFHV-Taxi-Profile.md](data_profiling/md/HVFHV-Taxi-Profile.md) | [hvfhv-report.html](data_profiling/reports/hvfhv-report.html) | [High_Volumn_FHV.ipynb](data_profiling/Notebook/High_Volumn_FHV.ipynb) |
 ---
 
+**Note: Run the python notebook scripts to generate the HTML Reports**
+
 ## 5. Storage layers
 
 Four layers on HDFS. All files are **Parquet** (columnar storage, so queries read only the columns they need, strong compression, and the schema travels with the file).
